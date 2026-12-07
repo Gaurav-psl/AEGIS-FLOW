@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dynamic Form Testbed</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f3f4f6;
+            color: #1f2937;
+            padding: 40px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .container {
+            background-color: white;
+            border-radius: 8px;
+            padding: 24px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        h2 {
+            margin-top: 0;
+            color: #4f46e5;
+        }
+        .form-group {
+            margin-bottom: 16px;
+        }
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+        input[type="text"], input[type="date"] {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .radio-group {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+        .hidden {
+            display: none;
+        }
+        button {
+            background-color: #4f46e5;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #4338ca;
+        }
+        .success {
+            background-color: #d1fae5;
+            color: #065f46;
+            padding: 12px;
+            border-radius: 4px;
+            margin-top: 16px;
+            font-weight: 600;
+        }
+    </style>
+    <script>
+        function toggleOption(option) {
+            if (option === 'order') {
+                document.getElementById('order-fields').classList.remove('hidden');
+                document.getElementById('email-fields').classList.add('hidden');
+            } else {
+                document.getElementById('order-fields').classList.add('hidden');
+                document.getElementById('email-fields').classList.remove('hidden');
+            }
+        }
+        function submitForm(event) {
+            event.preventDefault();
+            document.getElementById('success-message').classList.remove('hidden');
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h2>Warranty Claim lookup</h2>
+        <form onsubmit="submitForm(event)">
+            <div class="form-group">
+                <label>Choose lookup method:</label>
+                <div class="radio-group">
+                    <label style="font-weight: normal;">
+                        <input type="radio" name="lookup_method" value="order" checked onclick="toggleOption('order')"> Order Number
+                    </label>
+                    <label style="font-weight: normal;">
+                        <input type="radio" name="lookup_method" value="email" onclick="toggleOption('email')"> Email & Date of Purchase
+                    </label>
+                </div>
+            </div>
+
+            <!-- Dynamic Section A -->
+            <div id="order-fields" class="form-group">
+                <label for="order_id">Order Number:</label>
+                <input type="text" id="order_id" name="order_id" placeholder="Enter Order Number (e.g. ORD-1234)">
+            </div>
+
+            <!-- Dynamic Section B -->
+            <div id="email-fields" class="form-group hidden">
+                <label for="email">Email Address:</label>
+                <input type="text" id="email" name="email" placeholder="Enter Email Address">
+                
+                <label style="margin-top:12px;" for="date_purchased">Date of Purchase:</label>
+                <input type="date" id="date_purchased" name="date_purchased">
+            </div>
+
+            <button type="submit" id="submit-btn">Verify Warranty</button>
+        </form>
+
+        <div id="success-message" class="success hidden">
+            Success! Claim Verified.
+        </div>
+    </div>
+</body>
+</html>

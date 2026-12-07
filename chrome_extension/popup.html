@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body {
+      width: 320px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #111827 0%, #1e1b4b 100%);
+      color: #f3f4f6;
+      margin: 0;
+      padding: 15px;
+      box-sizing: border-box;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 15px;
+      border-bottom: 1px solid #374151;
+      padding-bottom: 10px;
+    }
+    .header h2 {
+      margin: 0;
+      font-size: 1.25rem;
+      background: linear-gradient(135deg, #a78bfa 0%, #60a5fa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: bold;
+    }
+    .file-input-container {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px dashed #4b5563;
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+      cursor: pointer;
+      margin-bottom: 15px;
+      transition: border-color 0.2s;
+    }
+    .file-input-container:hover {
+      border-color: #818cf8;
+    }
+    .file-input-container label {
+      display: block;
+      cursor: pointer;
+      font-size: 0.85rem;
+      color: #9ca3af;
+    }
+    input[type="file"] {
+      display: none;
+    }
+    .btn {
+      width: 100%;
+      background: linear-gradient(135deg, #6d28d9 0%, #3b82f6 100%);
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      transition: opacity 0.2s;
+      margin-bottom: 10px;
+    }
+    .btn:hover {
+      opacity: 0.9;
+    }
+    .btn:disabled {
+      background: #374151;
+      color: #9ca3af;
+      cursor: not-allowed;
+    }
+    .btn-secondary {
+      background: #374151;
+    }
+    .steps-container {
+      max-height: 180px;
+      overflow-y: auto;
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 6px;
+      padding: 8px;
+      margin-bottom: 15px;
+      font-size: 0.8rem;
+    }
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 6px;
+      border-bottom: 1px solid #1f2937;
+    }
+    .step-item:last-child {
+      border-bottom: none;
+    }
+    .step-badge {
+      background: #4f46e5;
+      color: white;
+      border-radius: 3px;
+      padding: 1px 4px;
+      font-size: 0.7rem;
+      font-weight: bold;
+    }
+    .step-desc {
+      flex: 1;
+      color: #d1d5db;
+    }
+    .step-item.active {
+      background: rgba(79, 70, 229, 0.15);
+      border-left: 3px solid #818cf8;
+      border-radius: 0 4px 4px 0;
+    }
+    .step-item.done {
+      color: #9ca3af;
+      opacity: 0.7;
+    }
+    .status-panel {
+      font-size: 0.8rem;
+      padding: 8px;
+      border-radius: 6px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      color: #10b981;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+    .status-panel.stopped {
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.2);
+      color: #ef4444;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <span style="font-size: 1.5rem;">🤖</span>
+    <h2>Aegis Flow Player</h2>
+  </div>
+
+  <div class="file-input-container" id="upload-container">
+    <label for="flow-file" id="upload-label">📁 Click to Upload Flow JSON</label>
+    <input type="file" id="flow-file" accept=".json">
+  </div>
+
+  <div id="status-box" class="status-panel stopped" style="display: none;">
+    Flow Loaded. Ready to run.
+  </div>
+
+  <div class="steps-container" id="steps-list" style="display: none;">
+    <!-- Step items will be injected here -->
+  </div>
+
+  <button class="btn" id="play-btn" disabled>▶️ Play Flow</button>
+  <button class="btn btn-secondary" id="stop-btn" style="display: none;">⏹️ Stop Flow</button>
+
+  <script src="popup.js"></script>
+</body>
+</html>

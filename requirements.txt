@@ -1,0 +1,5 @@
+streamlit
+selenium
+python-dotenv
+openai
+requests

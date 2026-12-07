@@ -1,0 +1,97 @@
+[
+  {
+    "step": 1,
+    "action": "navigate",
+    "description": "Navigate to start URL: https://flipkart.com",
+    "url": "https://flipkart.com"
+  },
+  {
+    "step": 2,
+    "action": "click",
+    "description": "Close the login popup",
+    "semanticTarget": {
+      "tag": "span",
+      "text": "\u2715",
+      "placeholder": "",
+      "name": "",
+      "role": "button",
+      "idAttr": ""
+    },
+    "selectors": [
+      "html.useInterFont.en-fonts-loaded > body.fk-modal-visible > div.mcO4kT.RFBkxv:nth-of-type(1) > div.q7ywiQ > span.b3wTlE",
+      "/html/body/div[5]/div/span"
+    ]
+  },
+  {
+    "step": 3,
+    "action": "type",
+    "description": "Type 'm5 16 GB RAM black' into the search input",
+    "semanticTarget": {
+      "tag": "input",
+      "text": "",
+      "placeholder": "Search for Products, Brands and More",
+      "name": "q",
+      "role": "",
+      "idAttr": ""
+    },
+    "selectors": [
+      "html.useInterFont.en-fonts-loaded > body > div > div > div.HaReuk > div.cDeXU9 > div.uBUBH6 > div > div.css-g5y9jx > div.css-g5y9jx > div.css-g5y9jx > div.css-g5y9jx.r-13awgt0.r-1iqfa7g.r-60vfwk > div.css-g5y9jx.r-13awgt0.r-1iqfa7g.r-60vfwk > div.BOoM4k > div.FO_kXv > div.fwYXYA.wzclEH > div.CTTtEa > div.OmE16y:nth-of-type(1) > div.css-g5y9jx.r-13awgt0.r-eqz5dr > div > div > div > div > header.Csk5Ae._1psv1ze30._1psv1ze59._1psv1ze9x._1psv1ze7o > div.lfFUxn > div.olwU0Z.CXZSEo > form.lilxh_.header-form-search > div.VCplLH.mIK8ju > div.Afujtw > input.nw1UBF.v1zwn26",
+      "/html/body/div[1]/div/div[1]/div/div/div/div/div/div/div/div/div/div[1]/div/div/div[2]/div/div/div/div/div/header/div[1]/div[1]/form/div/div/input"
+    ],
+    "value": "m5 16 GB RAM black\n"
+  },
+  {
+    "step": 4,
+    "action": "type",
+    "description": "Type 'M5' into the search box",
+    "semanticTarget": {
+      "tag": "input",
+      "text": "",
+      "placeholder": "Search for products, brands and more",
+      "name": "q",
+      "role": "",
+      "idAttr": ""
+    },
+    "selectors": [
+      "html > body > div > div > div.CgvN2_ > div.nzadEb > div.nS94SX:nth-of-type(1) > div.yZCQWU:nth-of-type(1) > form.rcHWnF.header-form-search > div.col-12-12.kdPmDK > div.DjsUBA > input.Vy9RSP",
+      "/html/body/div[1]/div/div[1]/div[1]/div[2]/div[2]/form/div/div/input"
+    ],
+    "value": "M5\n"
+  },
+  {
+    "step": 5,
+    "action": "type",
+    "description": "Type 'M5 16GB RAM black' into the search box",
+    "semanticTarget": {
+      "tag": "input",
+      "text": "",
+      "placeholder": "Search for products, brands and more",
+      "name": "q",
+      "role": "",
+      "idAttr": ""
+    },
+    "selectors": [
+      "html > body > div > div > div.CgvN2_ > div.nzadEb > div.nS94SX:nth-of-type(1) > div.yZCQWU:nth-of-type(1) > form.rcHWnF.header-form-search > div.col-12-12.kdPmDK > div.DjsUBA > input.Vy9RSP",
+      "/html/body/div[1]/div/div[1]/div[1]/div[2]/div[2]/form/div/div/input"
+    ],
+    "value": "M5 16GB RAM black\n"
+  },
+  {
+    "step": 6,
+    "action": "type",
+    "description": "Type 'POCO M5 16GB' or 'M5 16GB' in search box",
+    "semanticTarget": {
+      "tag": "input",
+      "text": "",
+      "placeholder": "Search for products, brands and more",
+      "name": "q",
+      "role": "",
+      "idAttr": ""
+    },
+    "selectors": [
+      "html > body > div > div > div.CgvN2_ > div.nzadEb > div.nS94SX:nth-of-type(1) > div.yZCQWU:nth-of-type(1) > form.rcHWnF.header-form-search > div.col-12-12.kdPmDK > div.DjsUBA > input.Vy9RSP",
+      "/html/body/div[1]/div/div[1]/div[1]/div[2]/div[2]/form/div/div/input"
+    ],
+    "value": "M5 16GB RAM black"
+  }
+]
