@@ -409,8 +409,10 @@ st.markdown("""
 2. In Google Chrome, navigate to `chrome://extensions/`.
 3. Enable **Developer mode** in the top right corner.
 4. Click **Load unpacked** in the top left and select the `chrome_extension` folder located inside your workspace project:
-   `C:\\Users\\gaura\\.gemini\\antigravity\\scratch\\semantic-flow-agent\\chrome_extension`
+   chrome_extension
 5. Go to the start page of the website (e.g. the website you automated).
 6. Click the extension icon in your Chrome toolbar, **Upload the Flow JSON**, and click **Play Flow**!
 7. The extension will automatically run the recorded steps semantically on the page.
 """)
+
+# `C:\\Users\\gaura\\.gemini\\antigravity\\scratch\\semantic-flow-agent\\
