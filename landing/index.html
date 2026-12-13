@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AEGIS Flow — Web Task Automation</title>
+<script src="https://app.emergent.sh/vendor/tailwind-browser-4.js"></script>
+<style>
+/*! tailwindcss v4 base theme */
+@layer theme {
+  :root {
+    --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+    --color-black: #000;
+    --spacing: 0.25rem;
+    --container-xl: 36rem;
+    --container-7xl: 80rem;
+    --text-xs: 0.75rem; --text-xs--line-height: calc(1 / 0.75);
+    --text-sm: 0.875rem; --text-sm--line-height: calc(1.25 / 0.875);
+    --text-lg: 1.125rem; --text-lg--line-height: calc(1.75 / 1.125);
+    --text-xl: 1.25rem; --text-xl--line-height: calc(1.75 / 1.25);
+    --text-2xl: 1.5rem; --text-2xl--line-height: calc(2 / 1.5);
+    --text-3xl: 1.875rem; --text-3xl--line-height: calc(2.25 / 1.875);
+    --text-5xl: 3rem; --text-5xl--line-height: 1;
+    --font-weight-semibold: 600;
+    --radius-lg: 0.5rem;
+    --radius-2xl: 1rem;
+    --default-transition-duration: 150ms;
+    --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    --default-font-family: var(--font-sans);
+    --default-mono-font-family: var(--font-mono);
+  }
+}
+
+/* ─── AEGIS Flow design system ─── */
+.disp {
+  font-family: 'Helvetica Neue', 'Arial Black', 'Segoe UI Black', sans-serif;
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: .92;
+}
+.mono { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
+
+/* ─── Entrance animations ─── */
+.ln { display: block; overflow: hidden; }
+.ln > span {
+  display: block;
+  animation: d-up .9s cubic-bezier(.2,.7,0,1) both;
+  animation-delay: .15s;
+}
+.ln:nth-child(2) > span { animation-delay: .27s; }
+.ln:nth-child(3) > span { animation-delay: .39s; }
+@keyframes d-up { from { transform: translateY(110%); } }
+
+.gr { animation: d-sc 1.6s cubic-bezier(.2,.7,0,1) both; }
+@keyframes d-sc { from { transform: scale(1.08); opacity: 0; } }
+
+.fu { animation: d-fu .8s cubic-bezier(.2,.7,0,1) both; }
+@keyframes d-fu { from { opacity: 0; transform: translateY(12px); } }
+
+.sub { animation-delay: .65s; }
+.ctl { animation-delay: .8s; }
+
+.st > * { animation: d-fu .8s cubic-bezier(.2,.7,0,1) both; }
+.st > *:nth-child(1) { animation-delay: .9s; }
+.st > *:nth-child(2) { animation-delay: .98s; }
+.st > *:nth-child(3) { animation-delay: 1.06s; }
+
+/* ─── Marquee ─── */
+.mq {
+  display: flex;
+  width: max-content;
+  animation: d-mq 40s linear 1.2s infinite;
+}
+@keyframes d-mq { to { transform: translateX(-50%); } }
+
+/* ─── SVG draw ─── */
+.dr {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: d-draw 2s .4s ease both;
+}
+@keyframes d-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+/* ─── Hero art drift ─── */
+.drift { animation: d-drift 18s ease-in-out infinite alternate; }
+@keyframes d-drift { to { transform: translate3d(-40px, 20px, 0) rotate(-2deg); } }
+
+/* ─── Odometer ─── */
+.tab { font-variant-numeric: tabular-nums; }
+.odo { display: inline-block; height: 1em; line-height: 1; overflow: hidden; }
+.reel {
+  display: block;
+  line-height: 1;
+  transform: translateY(calc(var(--d) * -1em));
+  animation: d-roll 1.6s 1s cubic-bezier(.2,.7,0,1) both;
+}
+@keyframes d-roll { from { transform: translateY(0); } }
+
+/* ─── Underline link ─── */
+.ul-link {
+  background: linear-gradient(#7cf2a5, #7cf2a5) no-repeat bottom / 0% 1px;
+  transition: background-size .5s cubic-bezier(.4,0,.2,1);
+}
+.ul-link:hover { background-size: 100% 1px; }
+
+/* ─── Node pulse ─── */
+@keyframes pulse-node {
+  0%, 100% { r: 8; opacity: 1; }
+  50% { r: 12; opacity: .6; }
+}
+.pulse-a { animation: pulse-node 2.4s ease-in-out infinite; }
+.pulse-b { animation: pulse-node 2.4s ease-in-out 0.8s infinite; }
+.pulse-c { animation: pulse-node 2.4s ease-in-out 1.6s infinite; }
+
+/* ─── Feature card hover lift ─── */
+.card-lift {
+  transition: transform .3s cubic-bezier(.2,.7,0,1), box-shadow .3s ease;
+}
+.card-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px rgba(124, 242, 165, .07);
+}
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+</head>
+
+<body style="font-family:'Avenir Next','Helvetica Neue','Segoe UI',Arial,sans-serif; margin:0; padding:0;">
+<div class="bg-[#0b100e] text-[#e6efe9]">
+
+<!-- ═══════════════════════════════════════════════════
+     NAV
+════════════════════════════════════════════════════ -->
+<nav class="sticky top-0 z-50 bg-[#0b100e]/90 text-[#e6efe9] backdrop-blur border-b border-[#1f2b26]">
+  <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+    <a href="#top" class="flex items-center gap-3">
+      <!-- AEGIS logomark: shield with flow line -->
+      <svg viewBox="0 0 32 32" class="h-8 w-8" aria-hidden="true">
+        <rect width="32" height="32" rx="7" fill="#13201b"/>
+        <path pathLength="1" class="dr"
+              d="M5 24C12 24 12 8 19 8s6 10 8 10"
+              fill="none" stroke="#7cf2a5" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="27" cy="18" r="2.5" fill="#7cf2a5"/>
+      </svg>
+      <span class="disp text-lg">AEGIS Flow</span>
+    </a>
+
+    <div class="hidden md:flex gap-8 text-sm">
+      <a href="#how" class="ul-link">How it works</a>
+      <a href="#stats"  class="hover:text-[#7cf2a5] transition-colors">Impact</a>
+      <a href="#features" class="hover:text-[#7cf2a5] transition-colors">Features</a>
+      <a href="#contact" class="hover:text-[#7cf2a5] transition-colors">Contact</a>
+    </div>
+
+    <a href="#contact" class="rounded-full bg-[#7cf2a5] text-[#0b100e] px-5 py-2 text-sm font-semibold">
+      Get early access
+    </a>
+  </div>
+</nav>
+
+
+<!-- ═══════════════════════════════════════════════════
+     HERO
+════════════════════════════════════════════════════ -->
+<header id="top" class="relative isolate min-h-[92svh] overflow-hidden flex items-end bg-[#0b100e] text-[#e6efe9]">
+
+  <!-- Background radial glow -->
+  <figure class="gr absolute inset-0 bg-[radial-gradient(ellipse_at_70%_30%,#173a2c,#0b100e_65%)]">
+    <!-- Animated data-flow SVG -->
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice"
+         class="drift absolute inset-0 h-full w-full" aria-hidden="true">
+      <g fill="none" stroke="#7cf2a5" stroke-linecap="round">
+        <path d="M-50 700C300 680 420 300 760 320S1200 120 1500 160" stroke-width="3" opacity=".9"/>
+        <path d="M-50 760C320 740 460 380 800 400S1220 220 1500 260" stroke-width="1.5" opacity=".5"/>
+        <path d="M-50 820C340 800 500 460 840 480S1240 320 1500 360" stroke-width="1" opacity=".35"/>
+        <path d="M-50 620C280 610 380 220 720 240S1180 40 1500 80" stroke-width="1" opacity=".3"/>
+      </g>
+      <g fill="#7cf2a5">
+        <circle cx="760" cy="320" r="8"/>
+        <circle cx="1140" cy="190" r="5" opacity=".7"/>
+        <circle cx="420" cy="560" r="5" opacity=".6"/>
+      </g>
+    </svg>
+  </figure>
+
+  <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent"></div>
+
+  <div class="relative z-10 w-full max-w-7xl mx-auto px-6 pb-20 min-w-0">
+    <p class="mono fu text-xs uppercase tracking-[.14em] text-[#7cf2a5]">Agentic automation &middot; 80%+ fewer LLM calls</p>
+    <h1 class="disp mt-6 break-words" style="font-size:clamp(56px,8vw,148px);text-wrap:balance">
+      <span class="ln"><span>Agentic</span></span>
+      <span class="ln"><span>automation</span></span>
+      <span class="ln">
+        <span>with a&nbsp;<mark style="
+          background:#7cf2a5;
+          color:#0b100e;
+          padding:0 .12em;
+          border-radius:4px;
+          -webkit-box-decoration-break:clone;
+          box-decoration-break:clone;
+        ">sane bill.</mark></span>
+      </span>
+    </h1>
+    <p class="fu sub mt-8 max-w-xl text-[18px] leading-[1.6] text-[#c3d3ca]">
+      AEGIS Flow is an agentic pipeline that completes complex web tasks using smart routing,
+      caching, and deterministic steps — so you spend tokens only where models actually matter.
+    </p>
+    <div class="fu ctl mt-10 flex flex-wrap gap-4">
+      <a href="#contact" class="group rounded-full bg-[#7cf2a5] text-[#0b100e] px-7 py-4 font-semibold">
+        Request early access
+        <span class="inline-block transition-transform group-hover:translate-x-1">→</span>
+      </a>
+      <a href="#how" class="rounded-full border border-[#3b5148] px-7 py-4">
+        See how it works
+      </a>
+    </div>
+  </div>
+</header>
+
+
+<!-- ═══════════════════════════════════════════════════
+     MARQUEE STRIP
+════════════════════════════════════════════════════ -->
+<section class="bg-[#7cf2a5] text-[#0b100e] py-6 overflow-hidden" aria-label="Capabilities">
+  <div class="mq disp text-3xl md:text-5xl gap-12 pr-12">
+    <span>Smart routing</span>
+    <span>✦</span>
+    <span>Semantic caching</span>
+    <span>✦</span>
+    <span>Deterministic steps</span>
+    <span>✦</span>
+    <span>80%+ cost reduction</span>
+    <span>✦</span>
+    <span>Web task automation</span>
+    <span>✦</span>
+    <!-- repeat for seamless loop -->
+    <span>Smart routing</span>
+    <span>✦</span>
+    <span>Semantic caching</span>
+    <span>✦</span>
+    <span>Deterministic steps</span>
+    <span>✦</span>
+    <span>80%+ cost reduction</span>
+    <span>✦</span>
+    <span>Web task automation</span>
+    <span>✦</span>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════
+     HOW IT WORKS (run-graph visual)
+════════════════════════════════════════════════════ -->
+<section id="how" class="bg-[#0b100e] text-[#e6efe9] py-24 md:py-36">
+  <div class="max-w-7xl mx-auto px-6">
+    <p class="mono text-xs uppercase tracking-[.14em] text-[#7cf2a5]">Architecture</p>
+    <h2 class="disp mt-4" style="font-size:clamp(36px,5vw,80px)">The run graph.</h2>
+
+    <div class="mt-16 grid md:grid-cols-2 gap-12 items-center">
+
+      <!-- Animated agent run-graph -->
+      <figure class="group relative aspect-[4/3] overflow-hidden rounded-2xl bg-[linear-gradient(150deg,#173a2c,#0f1714)] flex items-end p-5">
+        <svg viewBox="0 0 400 300"
+             class="absolute inset-0 h-full w-full transition-transform duration-700 group-hover:scale-105"
+             aria-hidden="true">
+
+          <!-- Connecting edges -->
+          <path d="M75 150 L174 112" stroke="#7cf2a5" stroke-width="2.5" opacity=".6"/>
+          <path d="M75 150 L174 198" stroke="#7cf2a5" stroke-width="2.5" opacity=".6"/>
+          <path d="M226 110 L325 150" stroke="#7cf2a5" stroke-width="2.5" opacity=".6"/>
+          <path d="M226 200 L325 150" stroke="#7cf2a5" stroke-width="2.5" opacity=".6"/>
+          <!-- cache shortcut (dashed) -->
+          <path d="M75 150 L325 150" stroke="#3b5148" stroke-width="2" stroke-dasharray="6 5"/>
+
+          <!-- Nodes -->
+          <circle class="pulse-a" cx="75"  cy="150" r="22" fill="#7cf2a5"/>
+          <circle class="pulse-b" cx="200" cy="110" r="17" fill="#3b5148"/>
+          <circle class="pulse-b" cx="200" cy="200" r="17" fill="#3b5148"/>
+          <circle class="pulse-c" cx="325" cy="150" r="22" fill="#7cf2a5"/>
+
+          <!-- Labels -->
+          <text x="75"  y="154" text-anchor="middle" fill="#0b100e" font-size="10" font-weight="bold">IN</text>
+          <text x="200" y="114" text-anchor="middle" fill="#c3d3ca" font-size="9">router</text>
+          <text x="200" y="204" text-anchor="middle" fill="#c3d3ca" font-size="9">cache</text>
+          <text x="325" y="154" text-anchor="middle" fill="#0b100e" font-size="10" font-weight="bold">OUT</text>
+
+          <!-- Legend -->
+          <text x="40" y="280" fill="#8aa197" font-size="10">— LLM path</text>
+          <text x="140" y="280" fill="#3b5148" font-size="10">- - cache bypass</text>
+        </svg>
+        <figcaption class="relative mono text-xs uppercase tracking-[.14em] text-[#c3d3ca]">
+          AEGIS Flow run graph
+        </figcaption>
+      </figure>
+
+      <div class="min-w-0">
+        <p class="mono text-xs uppercase tracking-[.14em] text-[#7cf2a5]">How routing works</p>
+        <h3 class="disp mt-3" style="font-size:clamp(28px,4vw,56px)">Only call the model when you have to.</h3>
+        <p class="mt-6 text-[18px] leading-[1.6] text-[#c3d3ca] max-w-[60ch]">
+          Every task enters the router. Deterministic rules handle what they can.
+          A semantic cache catches repeated intent. Only genuinely novel, high-value
+          steps ever reach an LLM — cutting costs by 80 %+ versus a naive loop.
+        </p>
+        <a href="#contact" class="group mt-8 inline-flex gap-2 text-[#7cf2a5]">
+          Ask about the build <span class="transition-transform group-hover:translate-x-1">→</span>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════
+     BIG STAT — 80%+
+════════════════════════════════════════════════════ -->
+<section id="stats" class="bg-[#e6efe9] text-[#0b100e] py-24 md:py-36 overflow-hidden">
+  <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-[1.3fr_1fr] gap-12 items-center">
+
+    <!-- Odometer number -->
+    <div class="disp tab min-w-0" style="font-size:clamp(120px,20vw,320px)">
+      <span class="odo"><span class="reel" style="--d:8">0<br>1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9</span></span>
+      <span class="odo"><span class="reel" style="--d:0">0<br>1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9</span></span>
+      <span style="color:#1d7a4b">%+</span>
+    </div>
+
+    <div class="min-w-0">
+      <h2 class="disp" style="font-size:clamp(36px,5vw,80px)">Fewer calls.</h2>
+      <p class="mt-6 text-[18px] leading-[1.6] max-w-[50ch]">
+        AEGIS Flow uses 80 %+ fewer LLM calls than a naive agent loop.
+        Caching, routing, and deterministic steps do the work that tokens used to.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════
+     COST IS A FEATURE (chart)
+════════════════════════════════════════════════════ -->
+<section class="bg-[#0b100e] text-[#e6efe9] py-24 md:py-36">
+  <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16">
+
+    <!-- Cost chart -->
+    <svg viewBox="0 0 400 300" class="w-full" aria-hidden="true">
+      <path d="M20 40C120 60 160 220 380 260"
+            fill="none" stroke="#3b5148" stroke-width="3" stroke-dasharray="6 8"/>
+      <path pathLength="1" class="dr"
+            d="M20 40C140 50 220 100 380 110"
+            fill="none" stroke="#7cf2a5" stroke-width="5"/>
+      <text x="275" y="252" fill="#8aa197" font-size="14">naive agent</text>
+      <text x="265" y="99"  fill="#7cf2a5" font-size="14">AEGIS Flow</text>
+    </svg>
+
+    <div class="min-w-0">
+      <p class="mono text-xs uppercase tracking-[.14em] text-[#7cf2a5]">Core principle</p>
+      <h2 class="disp mt-4" style="font-size:clamp(36px,5vw,80px)">Cost is a feature.</h2>
+      <p class="mt-6 text-[18px] leading-[1.6] text-[#c3d3ca] max-w-[55ch]">
+        An agent that works in a demo but burns budget in production is not finished.
+        AEGIS Flow ships with a sustainable cost model baked in from day one.
+      </p>
+      <p class="mt-4 text-[18px] leading-[1.6] text-[#c3d3ca] max-w-[55ch]">
+        You set a cost ceiling per run. The pipeline respects it.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════
+     FEATURES GRID
+════════════════════════════════════════════════════ -->
+<section id="features" class="bg-[#101815] text-[#e6efe9] py-24 md:py-36">
+  <div class="max-w-7xl mx-auto px-6">
+    <p class="mono text-xs uppercase tracking-[.14em] text-[#7cf2a5]">What's inside</p>
+    <h2 class="disp mt-4" style="font-size:clamp(36px,5vw,80px)">Every layer matters.</h2>
+
+    <div class="st mt-12 grid md:grid-cols-2 gap-6">
+
+      <!-- Feature 1 -->
+      <article class="card-lift rounded-2xl border border-dashed border-[#7cf2a5]/60 p-8 bg-[linear-gradient(150deg,#173a2c,#0f1714)]">
+        <span class="mono text-xs uppercase tracking-[.14em] text-[#7cf2a5]">Layer 1</span>
+        <h3 class="mt-4 text-3xl font-semibold">Smart router</h3>
+        <p class="mt-3 text-[#c3d3ca] text-[18px] leading-[1.6]">
+          Classifies every incoming task before it touches an LLM.
+          Plain logic, regex, and rule trees handle the predictable 80 %.
+        </p>
+      </article>
+
+      <!-- Feature 2 -->
+      <article class="card-lift rounded-2xl border border-dashed border-[#7cf2a5]/60 p-8 bg-[linear-gradient(150deg,#22302a,#0f1714)]">
+        <span class="mono text-xs uppercase tracking-[.14em] text-[#7cf2a5]">Layer 2</span>
+        <h3 class="mt-4 text-3xl font-semibold">Semantic cache</h3>
+        <p class="mt-3 text-[#c3d3ca] text-[18px] leading-[1.6]">
+          Embeds task intent and returns cached results for near-duplicate requests —
+          zero tokens spent on work already done.
+        </p>
+      </article>
+
+      <!-- Feature 3 -->
+      <article class="card-lift rounded-2xl border border-dashed border-[#7cf2a5]/60 p-8 bg-[linear-gradient(150deg,#173a2c,#0f1714)]">
+        <span class="mono text-xs uppercase tracking-[.14em] text-[#7cf2a5]">Layer 3</span>
+        <h3 class="mt-4 text-3xl font-semibold">Deterministic steps</h3>
+        <p class="mt-3 text-[#c3d3ca] text-[18px] leading-[1.6]">
+          Form fills, clicks, pagination, and data extraction run as typed code —
+          fast, predictable, and free of hallucination risk.
+        </p>
+      </article>
+
+      <!-- Feature 4 -->
+      <article class="card-lift rounded-2xl border border-dashed border-[#7cf2a5]/60 p-8 bg-[linear-gradient(150deg,#22302a,#0f1714)]">
+        <span class="mono text-xs uppercase tracking-[.14em] text-[#7cf2a5]">Layer 4</span>
+        <h3 class="mt-4 text-3xl font-semibold">Model escalation</h3>
+        <p class="mt-3 text-[#c3d3ca] text-[18px] leading-[1.6]">
+          Only when lower layers can't resolve the task does AEGIS Flow call an LLM —
+          and it picks the cheapest model capable of the job.
+        </p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════
+     HOW WE BUILD
+════════════════════════════════════════════════════ -->
+<section class="bg-[#0b100e] text-[#e6efe9] py-24 md:py-36">
+  <div class="max-w-7xl mx-auto px-6">
+    <h2 class="disp" style="font-size:clamp(36px,5vw,80px)">How we build.</h2>
+    <ol class="mt-16 divide-y divide-[#1f2b26]">
+      <li class="grid md:grid-cols-[200px_1fr] gap-6 py-8">
+        <div>
+          <h3 class="text-2xl font-semibold">Map the task</h3>
+          <p class="mt-2 text-[#c3d3ca]">
+            Find which steps truly need a model and which are plain logic or deterministic code.
+          </p>
+        </div>
+      </li>
+      <li class="grid md:grid-cols-[200px_1fr] gap-6 py-8">
+        <div>
+          <h3 class="text-2xl font-semibold">Budget the calls</h3>
+          <p class="mt-2 text-[#c3d3ca]">
+            Set a cost ceiling per run before the first line of agent code is written.
+          </p>
+        </div>
+      </li>
+      <li class="grid md:grid-cols-[200px_1fr] gap-6 py-8">
+        <div>
+          <h3 class="text-2xl font-semibold">Ship and measure</h3>
+          <p class="mt-2 text-[#c3d3ca]">
+            Track calls, latency, and task-completion rate. Trim every step that doesn't earn its place.
+          </p>
+        </div>
+      </li>
+      <li class="grid md:grid-cols-[200px_1fr] gap-6 py-8">
+        <div>
+          <h3 class="text-2xl font-semibold">Iterate on cost</h3>
+          <p class="mt-2 text-[#c3d3ca]">
+            Cost is a first-class metric alongside accuracy. Both ship together on every release.
+          </p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════
+     USE-CASES / PWA-STYLE TILES
+════════════════════════════════════════════════════ -->
+<section class="bg-[#101815] text-[#e6efe9] py-24 md:py-36">
+  <div class="max-w-7xl mx-auto px-6">
+    <p class="mono text-xs uppercase tracking-[.14em] text-[#7cf2a5]">Use cases</p>
+    <h2 class="disp mt-4" style="font-size:clamp(36px,5vw,80px)">What AEGIS Flow automates.</h2>
+
+    <div class="st mt-12 grid sm:grid-cols-3 gap-6">
+
+      <!-- Tile 1 -->
+      <figure class="relative aspect-[9/14] overflow-hidden rounded-2xl bg-[linear-gradient(170deg,#173a2c,#0b100e)] flex items-end p-5">
+        <svg viewBox="0 0 180 280" class="absolute inset-0 h-full w-full" aria-hidden="true">
+          <rect x="40" y="30" width="100" height="200" rx="16" fill="#0b100e" stroke="#3b5148" stroke-width="3"/>
+          <!-- browser chrome -->
+          <rect x="52" y="48" width="76" height="12" rx="6" fill="#1f2b26"/>
+          <circle cx="60" cy="54" r="4" fill="#3b5148"/>
+          <!-- content lines -->
+          <rect x="52" y="72" width="76" height="10" rx="5" fill="#7cf2a5" opacity=".8"/>
+          <rect x="52" y="90" width="60" height="8" rx="4" fill="#3b5148"/>
+          <rect x="52" y="106" width="68" height="8" rx="4" fill="#3b5148"/>
+          <rect x="52" y="122" width="52" height="8" rx="4" fill="#3b5148"/>
+          <!-- check mark -->
+          <circle cx="120" cy="186" r="14" fill="#7cf2a5"/>
+          <path d="M113 186l5 5 9-10" stroke="#0b100e" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <figcaption class="relative mono text-xs uppercase tracking-[.14em] text-[#c3d3ca]">
+          Web form automation
+        </figcaption>
+      </figure>
+
+      <!-- Tile 2 -->
+      <figure class="relative aspect-[9/14] overflow-hidden rounded-2xl bg-[linear-gradient(170deg,#22302a,#0b100e)] flex items-end p-5">
+        <svg viewBox="0 0 180 280" class="absolute inset-0 h-full w-full" aria-hidden="true">
+          <rect x="40" y="30" width="100" height="200" rx="16" fill="#0b100e" stroke="#3b5148" stroke-width="3"/>
+          <!-- bar chart -->
+          <rect x="56" y="140" width="14" height="60" rx="3" fill="#3b5148"/>
+          <rect x="78" y="110" width="14" height="90" rx="3" fill="#7cf2a5"/>
+          <rect x="100" y="125" width="14" height="75" rx="3" fill="#3b5148"/>
+          <!-- label -->
+          <rect x="52" y="66" width="76" height="10" rx="5" fill="#7cf2a5" opacity=".6"/>
+        </svg>
+        <figcaption class="relative mono text-xs uppercase tracking-[.14em] text-[#c3d3ca]">
+          Data extraction
+        </figcaption>
+      </figure>
+
+      <!-- Tile 3 -->
+      <figure class="relative aspect-[9/14] overflow-hidden rounded-2xl bg-[linear-gradient(170deg,#173a2c,#0b100e)] flex items-end p-5">
+        <svg viewBox="0 0 180 280" class="absolute inset-0 h-full w-full" aria-hidden="true">
+          <rect x="40" y="30" width="100" height="200" rx="16" fill="#0b100e" stroke="#3b5148" stroke-width="3"/>
+          <!-- workflow steps -->
+          <rect x="52" y="60" width="76" height="20" rx="6" fill="#3b5148"/>
+          <rect x="52" y="92" width="76" height="20" rx="6" fill="#3b5148"/>
+          <rect x="52" y="124" width="76" height="20" rx="6" fill="#3b5148"/>
+          <!-- connector lines -->
+          <line x1="90" y1="80" x2="90" y2="92" stroke="#7cf2a5" stroke-width="2"/>
+          <line x1="90" y1="112" x2="90" y2="124" stroke="#7cf2a5" stroke-width="2"/>
+          <!-- CTA -->
+          <rect x="52" y="180" width="76" height="22" rx="11" fill="#7cf2a5"/>
+        </svg>
+        <figcaption class="relative mono text-xs uppercase tracking-[.14em] text-[#c3d3ca]">
+          Multi-step workflows
+        </figcaption>
+      </figure>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════
+     TESTIMONIALS (placeholder)
+════════════════════════════════════════════════════ -->
+<section class="bg-[#0b100e] text-[#e6efe9] py-24 md:py-36">
+  <div class="max-w-7xl mx-auto px-6">
+    <h2 class="disp" style="font-size:clamp(36px,5vw,80px)">Kind words.</h2>
+    <div class="mt-12 rounded-2xl border border-dashed border-[#3b5148] p-12 min-h-[220px] flex items-center">
+      <p class="text-xl text-[#c3d3ca]">
+        Words from early users will appear here as the beta rolls out.
+      </p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════
+     CONTACT / CTA
+════════════════════════════════════════════════════ -->
+<section id="contact" class="bg-[#7cf2a5] text-[#0b100e] py-24 md:py-36">
+  <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16">
+
+    <div class="min-w-0">
+      <h2 class="disp" style="font-size:clamp(48px,7vw,120px)">Let's build lean.</h2>
+      <p class="mt-6 text-[18px] leading-[1.6]">
+        Tell me the task. I'll tell you what it should cost to automate with AEGIS Flow.
+      </p>
+      <div class="mt-8 flex gap-4 flex-wrap">
+        <a href="mailto:hello@example.com" class="underline font-semibold">Email</a>
+        <a href="https://linkedin.com" target="_blank" class="underline font-semibold">LinkedIn</a>
+        <a href="https://github.com" target="_blank" class="underline font-semibold">GitHub</a>
+      </div>
+    </div>
+
+    <form class="grid gap-4" onsubmit="return false;">
+      <label class="text-xs uppercase tracking-[.14em]">
+        Name
+        <input class="mt-2 w-full rounded-lg bg-[#0b100e] text-[#e6efe9] p-4" placeholder="Your name" autocomplete="name">
+      </label>
+      <label class="text-xs uppercase tracking-[.14em]">
+        Email
+        <input type="email" class="mt-2 w-full rounded-lg bg-[#0b100e] text-[#e6efe9] p-4" placeholder="you@example.com" autocomplete="email">
+      </label>
+      <label class="text-xs uppercase tracking-[.14em]">
+        What do you want to automate?
+        <textarea rows="4" class="mt-2 w-full rounded-lg bg-[#0b100e] text-[#e6efe9] p-4" placeholder="Describe the web task or workflow…"></textarea>
+      </label>
+      <button type="submit" class="rounded-full bg-[#0b100e] text-[#7cf2a5] py-4 font-semibold">
+        Send message →
+      </button>
+    </form>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════════ -->
+<footer class="bg-[#0b100e] text-[#8aa197] py-12">
+  <div class="max-w-7xl mx-auto px-6 flex justify-between text-sm flex-wrap gap-4">
+    <span class="disp text-lg text-[#e6efe9]">AEGIS Flow</span>
+    <span>Web task automation · Built to cost less</span>
+  </div>
+</footer>
+
+</div><!-- end root -->
+
+<!-- Smooth scroll + form prevent-default -->
+<script>
+document.addEventListener("click", function (e) {
+  var a = e.target && e.target.closest ? e.target.closest("a") : null;
+  if (!a) return;
+  var href = a.getAttribute("href") || "";
+  if (href.charAt(0) !== "#" || href.length < 2) return;
+  e.preventDefault();
+  var target = document.getElementById(href.slice(1));
+  if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+}, true);
+
+document.addEventListener("submit", function (e) { e.preventDefault(); }, true);
+</script>
+</body>
+</html>
