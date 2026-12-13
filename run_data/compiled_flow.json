@@ -2,96 +2,114 @@
   {
     "step": 1,
     "action": "navigate",
-    "description": "Navigate to start URL: https://flipkart.com",
-    "url": "https://flipkart.com"
+    "description": "Navigate to start URL: https://dripire.com",
+    "url": "https://dripire.com"
   },
   {
     "step": 2,
-    "action": "click",
-    "description": "Close the login popup",
+    "action": "type",
+    "description": "Type the password 'dripire' into the password field",
+    "optional": true,
     "semanticTarget": {
-      "tag": "span",
-      "text": "\u2715",
+      "tag": "input",
+      "text": "",
       "placeholder": "",
-      "name": "",
-      "role": "button",
-      "idAttr": ""
+      "name": "password",
+      "role": "",
+      "idAttr": "password"
     },
     "selectors": [
-      "html.useInterFont.en-fonts-loaded > body.fk-modal-visible > div.mcO4kT.RFBkxv:nth-of-type(1) > div.q7ywiQ > span.b3wTlE",
-      "/html/body/div[5]/div/span"
-    ]
+      "#password",
+      "#password",
+      "/html/body/div/div[2]/div[2]/form/div/div/input"
+    ],
+    "value": "dripire"
   },
   {
     "step": 3,
-    "action": "type",
-    "description": "Type 'm5 16 GB RAM black' into the search input",
+    "action": "click",
+    "description": "Click the Enter button to submit the password and access the store",
     "semanticTarget": {
-      "tag": "input",
-      "text": "",
-      "placeholder": "Search for Products, Brands and More",
-      "name": "q",
+      "tag": "button",
+      "text": "Enter",
+      "placeholder": "",
+      "name": "",
       "role": "",
       "idAttr": ""
     },
     "selectors": [
-      "html.useInterFont.en-fonts-loaded > body > div > div > div.HaReuk > div.cDeXU9 > div.uBUBH6 > div > div.css-g5y9jx > div.css-g5y9jx > div.css-g5y9jx > div.css-g5y9jx.r-13awgt0.r-1iqfa7g.r-60vfwk > div.css-g5y9jx.r-13awgt0.r-1iqfa7g.r-60vfwk > div.BOoM4k > div.FO_kXv > div.fwYXYA.wzclEH > div.CTTtEa > div.OmE16y:nth-of-type(1) > div.css-g5y9jx.r-13awgt0.r-eqz5dr > div > div > div > div > header.Csk5Ae._1psv1ze30._1psv1ze59._1psv1ze9x._1psv1ze7o > div.lfFUxn > div.olwU0Z.CXZSEo > form.lilxh_.header-form-search > div.VCplLH.mIK8ju > div.Afujtw > input.nw1UBF.v1zwn26",
-      "/html/body/div[1]/div/div[1]/div/div/div/div/div/div/div/div/div/div[1]/div/div/div[2]/div/div/div/div/div/header/div[1]/div[1]/form/div/div/input"
-    ],
-    "value": "m5 16 GB RAM black\n"
+      "html > body > div.wrapper > div.content:nth-of-type(1) > div.content--block:nth-of-type(1) > form > button",
+      "/html/body/div[1]/div[2]/div[2]/form/button"
+    ]
   },
   {
     "step": 4,
-    "action": "type",
-    "description": "Type 'M5' into the search box",
+    "action": "click",
+    "description": "Click on the Gojo Oversized Hoodie product link to view product details",
     "semanticTarget": {
-      "tag": "input",
-      "text": "",
-      "placeholder": "Search for products, brands and more",
-      "name": "q",
+      "tag": "a",
+      "text": "Gojo Oversized Hoodie",
+      "placeholder": "",
+      "name": "",
       "role": "",
-      "idAttr": ""
+      "idAttr": "d904fd768cd149669c5ce34f1e1d3192"
     },
     "selectors": [
-      "html > body > div > div > div.CgvN2_ > div.nzadEb > div.nS94SX:nth-of-type(1) > div.yZCQWU:nth-of-type(1) > form.rcHWnF.header-form-search > div.col-12-12.kdPmDK > div.DjsUBA > input.Vy9RSP",
-      "/html/body/div[1]/div/div[1]/div[1]/div[2]/div[2]/form/div/div/input"
-    ],
-    "value": "M5\n"
+      "#d904fd768cd149669c5ce34f1e1d3192",
+      "#d904fd768cd149669c5ce34f1e1d3192",
+      "/html/body/main/div[3]/div[2]/div[2]/div[3]/product-card/a"
+    ]
   },
   {
     "step": 5,
-    "action": "type",
-    "description": "Type 'M5 16GB RAM black' into the search box",
+    "action": "click",
+    "description": "Click the 'Add to cart' button to add the Gojo Oversized Hoodie to the cart",
     "semanticTarget": {
-      "tag": "input",
-      "text": "",
-      "placeholder": "Search for products, brands and more",
-      "name": "q",
+      "tag": "button",
+      "text": "Add to cart",
+      "placeholder": "",
+      "name": "add",
       "role": "",
-      "idAttr": ""
+      "idAttr": "BuyButtons-ProductSubmitButton-AWERSVjFTV2J2UFJLW__add-to-cart"
     },
     "selectors": [
-      "html > body > div > div > div.CgvN2_ > div.nzadEb > div.nS94SX:nth-of-type(1) > div.yZCQWU:nth-of-type(1) > form.rcHWnF.header-form-search > div.col-12-12.kdPmDK > div.DjsUBA > input.Vy9RSP",
-      "/html/body/div[1]/div/div[1]/div[1]/div[2]/div[2]/form/div/div/input"
-    ],
-    "value": "M5 16GB RAM black\n"
+      "#BuyButtons-ProductSubmitButton-AWERSVjFTV2J2UFJLW__add-to-cart",
+      "#BuyButtons-ProductSubmitButton-AWERSVjFTV2J2UFJLW__add-to-cart",
+      "/html/body/main/div[1]/div[2]/div/div[2]/div/div[2]/span/product-form-component/form/div/span[2]/add-to-cart-component/button"
+    ]
   },
   {
     "step": 6,
-    "action": "type",
-    "description": "Type 'POCO M5 16GB' or 'M5 16GB' in search box",
+    "action": "click",
+    "description": "Click the alternative 'Add to cart' button (element 9) to add Gojo product to cart",
     "semanticTarget": {
-      "tag": "input",
-      "text": "",
-      "placeholder": "Search for products, brands and more",
-      "name": "q",
+      "tag": "button",
+      "text": "Add to cart",
+      "placeholder": "",
+      "name": "",
       "role": "",
       "idAttr": ""
     },
     "selectors": [
-      "html > body > div > div > div.CgvN2_ > div.nzadEb > div.nS94SX:nth-of-type(1) > div.yZCQWU:nth-of-type(1) > form.rcHWnF.header-form-search > div.col-12-12.kdPmDK > div.DjsUBA > input.Vy9RSP",
-      "/html/body/div[1]/div/div[1]/div[1]/div[2]/div[2]/form/div/div/input"
-    ],
-    "value": "M5 16GB RAM black"
+      "html > body.page-width-narrow.card-hover-effect-none > main.content-for-layout > div.shopify-section > sticky-add-to-cart.sticky-add-to-cart > div.sticky-add-to-cart__bar.color-scheme-1 > button.sticky-add-to-cart__button.add-to-cart-button.button",
+      "/html/body/main/div[1]/sticky-add-to-cart/div/button"
+    ]
+  },
+  {
+    "step": 7,
+    "action": "click",
+    "description": "Navigate to the Catalog page to find more Gojo products",
+    "semanticTarget": {
+      "tag": "a",
+      "text": "Catalog",
+      "placeholder": "",
+      "name": "",
+      "role": "",
+      "idAttr": ""
+    },
+    "selectors": [
+      "html > body.page-width-narrow.card-hover-effect-none > div > header.shopify-section.shopify-section-group-header-group.header-section > header-component.header > div.header__row.header__row--top.color-scheme-1.section.section--full-width-margin.section--page-width:nth-of-type(1) > div.header__columns.spacing-style > div.header__column.header__column--left > header-menu.header-menu > div.header-menu__inner > nav.menu-list > overflow-list.overflow-menu.color-scheme-matches-parent > li.menu-list__list-item:nth-of-type(1) > a.menu-list__link",
+      "/html/body/div[1]/header/header-component/div[3]/div/div[1]/header-menu/div/nav/overflow-list/li[2]/a"
+    ]
   }
 ]
